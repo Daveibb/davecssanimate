@@ -1,0 +1,75 @@
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: bgChange 6s infinite alternate;
+}
+
+.container {
+    height: 300px;
+    width: 200px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.ball {
+    width: 80px;
+    height: 80px;
+    background: coral;
+    border-radius: 50%;
+    position: relative;
+    animation: bounce 1s infinite ease-in-out;
+}
+
+.eyes {
+    position: absolute;
+    top: 25px;
+    left: 15px;
+    display: flex;
+    gap: 15px;
+}
+
+.eyes span {
+    width: 10px;
+    height: 10px;
+    background: black;
+    border-radius: 50%;
+    animation: blink 3s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0) scaleX(1); 
+    }
+    50% {
+        transform: translateY(-150px) scaleX(1.1); 
+    }
+}
+
+@keyframes bgChange {
+    0% {
+        background: #ff9a9e;
+    }
+    50% {
+        background: #a18cd1;
+    }
+    100% {
+        background: #fbc2eb;
+    }
+}
+
+@keyframes blink {
+    0%, 90%, 100%{
+        transform: scaleY(1);
+    }
+    95% {
+        transform: scaleY(0.1);
+    }
+}
